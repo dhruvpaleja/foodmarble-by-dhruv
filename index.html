@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FoodMarble, first screen for the US · concept by Dhruv</title>
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="FoodMarble's first screen, rebuilt for US shoppers">
+<meta property="og:image" content="https://dhruvpaleja.github.io/foodmarble-by-dhruv/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#143CFF;--coral:#FFA08E;--peach:#ffe3da;--ink:#181F2E;--muted:#5b6475;--line:#e6e9f2;--soft:#f5f7ff}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif}
+.serif{font-family:Fraunces,Georgia,serif;font-weight:300}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-weight:700;font-size:22px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.logo i{width:26px;height:26px;border-radius:50%;background:conic-gradient(var(--ink) 0 50%,#8a93a6 0);display:inline-block}
+.tag{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);background:var(--soft);padding:6px 12px;border-radius:30px}
+h1{font-size:clamp(34px,5.2vw,62px);line-height:1.05;text-align:center;margin:20px auto 12px;max-width:980px}
+h1 b{font-weight:500;color:var(--blue)}
+.gain{text-align:center;max-width:780px;margin:0 auto 32px;color:var(--muted);font-size:clamp(16px,1.9vw,19px)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:900px){.ba{grid-template-columns:1fr}}
+.panel{border-radius:22px;overflow:hidden;border:1px solid var(--line);position:relative;box-shadow:0 12px 40px rgba(24,31,46,.08);background:#fff}
+.label{position:absolute;top:12px;left:12px;z-index:5;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:30px}
+.before .label{background:#fff0ee;color:#c2410c;border:1px solid #fbd0c4}
+.after .label{top:13%;left:auto;right:12px;background:var(--soft);color:var(--blue);border:1px solid #d6dcff}
+.before img{display:block;width:100%}
+.flag{position:absolute;background:var(--ink);color:#fff;font-size:12px;font-weight:600;padding:6px 10px;border-radius:8px;z-index:4}
+/* rebuilt hero */
+.hero{position:relative;background:linear-gradient(180deg,var(--peach),#fff4ef);aspect-ratio:1366/900;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding:12% 5% 9%;overflow:hidden}
+.hero .nav{position:absolute;top:0;left:0;right:0;height:11%;background:var(--ink);display:flex;align-items:center;justify-content:space-between;padding:0 4%;color:#cfd5e2;font-size:clamp(8px,.85vw,11px)}
+.hero .nav b{color:#fff;font-size:clamp(10px,1.1vw,14px)}
+.hero .nav span{background:var(--blue);color:#fff;border-radius:20px;padding:4px 10px;font-weight:600}
+.hero h2{font-family:Fraunces,serif;font-weight:400;font-size:clamp(17px,2.2vw,30px);line-height:1.08;margin:0 0 8px}
+.hero h2 b{color:var(--blue);font-weight:500}
+.hero p{font-size:clamp(9px,1vw,13px);color:#3f4759;margin:0 0 10px}
+.hero .buy{display:inline-block;background:var(--blue);color:#fff;font-weight:700;font-size:clamp(9px,1vw,13px);padding:9px 14px;border-radius:30px}
+.hero .sec{display:inline-block;color:var(--blue);font-weight:600;font-size:clamp(9px,1vw,12px);margin-left:8px}
+.hero .proof{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}
+.hero .proof div{font-size:clamp(8px,.85vw,11px);color:#3f4759;line-height:1.2}
+.hero .proof b{display:block;font-family:Fraunces,serif;font-weight:500;font-size:clamp(13px,1.6vw,20px);color:var(--ink)}
+.hero img.w{width:100%;align-self:end}
+.hero .cookie{position:absolute;left:3%;right:3%;bottom:3%;background:#fff;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.08);display:flex;justify-content:space-between;align-items:center;padding:6px 10px;font-size:clamp(7px,.75vw,10px);color:var(--muted)}
+.hero .cookie span{color:var(--blue);font-weight:700}
+.caption{display:grid;grid-template-columns:1fr 1fr;gap:20px;font-size:14px;color:var(--muted);margin:14px 0 60px}
+@media(max-width:900px){.caption{grid-template-columns:1fr}}
+.caption b{color:var(--ink)}
+section{border-top:1px solid var(--line);padding:56px 0}
+h3{font-family:Fraunces,serif;font-weight:300;font-size:clamp(28px,3.6vw,42px);line-height:1.1;margin:0 0 10px}
+h3 b{font-weight:500;color:var(--blue)}
+.sub{color:var(--muted);max-width:680px;margin:0 0 26px}
+/* full-size live hero */
+.live{border-radius:26px;overflow:hidden;background:linear-gradient(180deg,var(--peach),#fff4ef);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:10px;padding:48px 0 0 48px}
+@media(max-width:860px){.live{grid-template-columns:1fr;padding:32px 24px 0}}
+.live h4{font-family:Fraunces,serif;font-weight:400;font-size:clamp(34px,4.4vw,56px);line-height:1.04;margin:0 0 14px}
+.live h4 b{font-weight:500;color:var(--blue)}
+.live p{font-size:18px;color:#3f4759;margin:0 0 20px;max-width:520px}
+.pick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.pick button{font:600 14px Montserrat;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:30px;padding:8px 16px;cursor:pointer}
+.pick button.on{background:var(--ink);color:#fff}
+.pickline{min-height:52px;font-size:16px;color:var(--ink);margin:0 0 18px;max-width:520px}
+.btn{display:inline-block;background:var(--blue);color:#fff;font-weight:700;padding:15px 26px;border-radius:40px;text-decoration:none}
+.btn small{font-weight:500;opacity:.85}
+.link{color:var(--blue);font-weight:600;margin-left:14px;text-decoration:none}
+.stats{display:flex;gap:28px;margin:26px 0 40px;flex-wrap:wrap}
+.stats div{font-size:13px;color:#3f4759;line-height:1.25}
+.stats b{display:block;font-family:Fraunces,serif;font-weight:500;font-size:30px;color:var(--ink)}
+.live img{width:100%;display:block;align-self:end}
+.press{display:flex;align-items:center;gap:22px;margin-top:6px;opacity:.85}
+.press img{height:26px}.press img+img{filter:brightness(0)}
+.changes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:900px){.changes{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.changes{grid-template-columns:1fr}}
+.changes div{background:var(--soft);border-radius:20px;padding:20px}
+.changes b{display:block;font-size:16px;margin-bottom:6px}
+.changes span{font-size:14px;color:#4a5265}
+.small{font-size:14px;color:var(--muted)}
+.small li{margin:6px 0}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13px;color:var(--muted)}
+footer a{color:var(--blue)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><div class="logo"><i></i>FoodMarble</div><span class="tag">Concept by Dhruv · 5 Dec 2026</span></div>
+
+<h1 class="serif">A US shopper lands on foodmarble.com and <b>can't tell what it is or what it costs.</b></h1>
+<p class="gain">Today the first screen is a cookie wall over "Master your digestion." I rebuilt it so a stranger knows in five seconds: it's an at-home breath test, it's $269, and 100,000 people already use it.</p>
+
+<div class="ba">
+  <div class="panel before">
+    <span class="label">Today</span>
+    <img src="before.jpg" alt="foodmarble.com today with the cookie pop-up covering the hero">
+    <div class="flag" style="left:34%;top:30%">Cookie wall blocks the page</div>
+    <div class="flag" style="left:34%;top:9%">No product, no price</div>
+  </div>
+  <div class="panel after">
+    <span class="label">Rebuilt</span>
+    <div class="hero">
+      <div class="nav"><b>FoodMarble</b><div>How it works &nbsp; SIBO &nbsp; IBS &nbsp; Reviews</div><span>Shop</span></div>
+      <div>
+        <h2>The at-home breath test for <b>bloating, IBS and SIBO.</b></h2>
+        <p>Breathe into AIRE 2 after you eat and see which foods your gut struggles with.</p>
+        <span class="buy">Get AIRE 2 · $269</span><span class="sec">How it works →</span>
+        <div class="proof"><div><b>100,000+</b>users</div><div><b>10M</b>breath tests</div><div><b>4 in 5</b>fewer symptoms</div></div>
+      </div>
+      <img class="w" src="Woman_RedHair_Device_App.webp" alt="">
+      <div class="cookie">We use cookies to improve the site. <span>OK</span></div>
+    </div>
+  </div>
+</div>
+<div class="caption">
+  <div><b>Today:</b> a centred cookie pop-up covers the page on first visit, and the hero line under it never says breath test, AIRE 2 or a price. The proof (100,000+ users, 10 million tests) sits further down.</div>
+  <div><b>Rebuilt:</b> what it is, who it's for, the price and the proof all on the first screen, with the cookie notice as a small bar at the bottom. Same colours, type and photography as your site.</div>
+</div>
+</div>
+
+<section>
+<div class="wrap">
+  <h3>The new first screen, <b>full size</b></h3>
+  <p class="sub">Tap the symptom that brought you here. Each line is your own wording from foodmarble.com.</p>
+  <div class="live">
+    <div>
+      <h4>The at-home breath test for <b>bloating, IBS and SIBO.</b></h4>
+      <div class="pick" id="pick"><button class="on" data-k="b">Bloating</button><button data-k="i">IBS</button><button data-k="s">SIBO</button><button data-k="f">Food triggers</button></div>
+      <p class="pickline" id="line"></p>
+      <a class="btn" href="#">Get AIRE 2 &nbsp;<small>$269 · free shipping</small></a><a class="link" href="#">How it works →</a>
+      <div class="stats"><div><b>100,000+</b>satisfied users</div><div><b>10 million</b>breath tests taken</div><div><b>4 in 5</b>users saw fewer symptoms</div></div>
+      <div class="press"><img src="Reddot_Desktop.png" alt="Red Dot winner"><img src="The_Wall_Street_Journal_logo_wordmark_2.png" alt="Featured in The Wall Street Journal"></div>
+      <div style="height:40px"></div>
+    </div>
+    <img src="Woman_RedHair_Device_App.webp" alt="Woman holding FoodMarble AIRE 2 and the app">
+  </div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+  <h3>What changed</h3>
+  <div class="changes">
+    <div><b>Say what it is</b><span>"At-home breath test" replaces "Master your digestion" as the headline.</span></div>
+    <div><b>Price up front</b><span>$269 with free shipping, on the button. Today it's two clicks away in the store.</span></div>
+    <div><b>Proof on screen one</b><span>100,000+ users, 10 million tests, 4 in 5 saw fewer symptoms, Red Dot, WSJ.</span></div>
+    <div><b>No cookie wall</b><span>A small bottom bar instead of a pop-up over the page.</span></div>
+  </div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+  <h3 style="font-size:24px">Also fixed</h3>
+  <ul class="small">
+    <li>Search engines are pointed at the right sitemap, and old shop links redirect to the new store pages.</li>
+    <li>AIRE 2 shows price and reviews in Google results.</li>
+  </ul>
+</div>
+</section>
+
+<div class="wrap">
+<footer>Unsolicited concept by Dhruv Paleja, not affiliated with FoodMarble. Photos, logos and figures are FoodMarble's own, taken from foodmarble.com on 5 Dec 2026 and used only to show the idea. "Today" is a screenshot of foodmarble.com on a first visit. Buttons are a demo. · <a href="https://dhruvpaleja.vercel.app">dhruvpaleja.vercel.app</a></footer>
+</div>
+<script>
+const L={b:"Take control of your digestive health. Get personalized insights into how foods affect you, helping reduce bloating and discomfort.",
+i:"Reduce and manage IBS symptoms over time, and learn which foods are best suited for your digestive system.",
+s:"Measure hydrogen and methane at home with AIRE 2, and reduce and manage SIBO symptoms over time.",
+f:"Test your tolerance to the most common hard-to-digest foods and get answers about which foods you digest best."};
+const set=k=>{document.getElementById('line').textContent=L[k];document.querySelectorAll('#pick button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));};
+document.querySelectorAll('#pick button').forEach(b=>b.onclick=()=>set(b.dataset.k));set('b');
+</script>
+</body>
+</html>
